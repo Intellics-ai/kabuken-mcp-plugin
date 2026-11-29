@@ -1,6 +1,6 @@
 ---
 name: filing-text
-description: Read the narrative sections of a Japanese company's annual securities report as filed, using get_filing_text. Use when the user asks for risk factors, 事業等のリスク, MD&A, management discussion, outlook narrative, or the original or as-filed text.
+description: Read the narrative sections of a Japanese company's annual securities report as filed, using get_filing_text. Use when the user asks for the business description, 事業の内容, employees, 従業員の状況, major shareholders as filed, 大株主の状況, risk factors, 事業等のリスク, MD&A, management discussion, outlook narrative, or the original or as-filed text.
 ---
 
 # Filing text
@@ -14,9 +14,17 @@ given by the user.
      (`query`) or `get_company` (`id`, `id_type: "ticker"`). If several
      companies match, ask the user to pick one.
 2. Call `get_filing_text` with `doc_id` or `entity_code` (the entity code
-   reads the newest annual report that has XBRL data). Set `sections`:
-   `business_risks` for 事業等のリスク (default) or `md_and_a` for management discussion and
-   outlook. Optional `max_chars` limits the size of each page.
+   reads the newest annual report that has XBRL data). Set `sections`, one
+   or more of:
+   - `business_description` for 事業の内容;
+   - `employees` for 従業員の状況;
+   - `major_shareholders` for 大株主の状況;
+   - `business_risks` for 事業等のリスク (default);
+   - `md_and_a` for management discussion and outlook.
+   Optional `max_chars` limits the size of each page. To read a specific
+   filing, find its `doc_id` with `list_documents` and pass
+   `doc_type_code` (for example `120`) to list only annual securities
+   reports.
 3. Each item in `sections` has `section`, `source_element`, `label_ja`,
    `label_en` and `text`. The text is the filer's own Japanese wording,
    verbatim, with no AI summary from Kabuken. State the company, the filing
