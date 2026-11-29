@@ -18,7 +18,9 @@ description: Look up a Japanese listed company in Kabuken and get figures from i
    statements, also pass `include: ["statements"]`.
 3. For other questions, use the entity code with:
    - `list_documents` (`entity_code`) to find a filing and its `doc_id`
-     in `documents`. The list also has PDF-only filings, such as amended
+     in `documents`. Pass `doc_type_code` (three digits) to list one filing
+     type only: `120` 有価証券報告書, `130` 訂正有価証券報告書, `160`
+     半期報告書, `350` 大量保有報告書. The list also has PDF-only filings, such as amended
      shelf registrations (訂正発行登録書), with `doc_xbrl_flag: false`;
      no financial figures are taken from them;
    - `get_segment_breakdown` (`doc_id`) for figures by segment or region;
@@ -30,7 +32,9 @@ description: Look up a Japanese listed company in Kabuken and get figures from i
      `sites_limit` and `sites_offset`. A row with `is_group: true` stands
      for several sites (a store group such as 「他19店舗」, a region, or a
      head office with a count of branches), not one place;
-   - `get_filing_text` (`entity_code` or `doc_id`) to read the risk factors
+   - `get_filing_text` (`entity_code` or `doc_id`) to read the business
+     description (`business_description`), employees (`employees`), major
+     shareholders as filed (`major_shareholders`), risk factors
      (`business_risks`) or management discussion (`md_and_a`) of an annual
      report as filed (see the `filing-text` skill). It returns the filer's
      own Japanese text, not a summary;

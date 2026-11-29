@@ -122,14 +122,14 @@ Read-only tools, grouped by purpose. None write or modify data.
 - `list_industries` — TSE industry classification taxonomy
 
 **Filings**
-- `list_documents` — EDINET filing list for a company, with submission dates, period coverage, and XBRL/PDF availability. The list also includes filings that EDINET has only as PDF, such as amended shelf registrations (訂正発行登録書). These have `doc_xbrl_flag: false`, and no financial figures are taken from them
-- `get_filing_text` — narrative sections of an annual securities report (risk factors, management discussion) as filed, in Japanese, without AI processing
+- `list_documents` — EDINET filing list for a company, with submission dates, period coverage, and XBRL/PDF availability. Optional `doc_type_code` (three digits) lists one filing type only: `120` annual securities report (有価証券報告書), `130` amended annual report (訂正有価証券報告書), `160` semi-annual report (半期報告書), `350` large-shareholding report (大量保有報告書). The list also includes filings that EDINET has only as PDF, such as amended shelf registrations (訂正発行登録書). These have `doc_xbrl_flag: false`, and no financial figures are taken from them
+- `get_filing_text` — narrative sections of an annual securities report as filed, in Japanese, without AI processing. `sections` takes `business_description` (事業の内容), `employees` (従業員の状況), `major_shareholders` (大株主の状況), `business_risks` (事業等のリスク, default) and `md_and_a` (経営者による財政状態、経営成績及びキャッシュ・フローの状況の分析)
 
 **Financial facts**
 - `get_financial_facts` — structured XBRL facts for a single filing. Find one fact step by step: `outline: true` lists the sections, `section` with `outline: true` lists its headings (100 per page), `section` with `parent` returns the children with values (`context: "primary"` keeps only facts with no dimension member and not non-consolidated); every outline node has a `next` field with the arguments of the next call. `query` searches labels and concept names. Sections: `BalanceSheet`, `IncomeStatement`, `CashFlows`, `ChangesInEquity`, `ComprehensiveIncome`, `Notes`, `Other`, `CoverPage`, `Unclassified`; document-entity (`jpdei_cor`) facts are not returned
 - `get_calculation_tree` — XBRL calculation linkbase as a tree (how totals decompose into components)
 - `get_segment_breakdown` — segment/geography/consolidation-scope dimensional data, axis and member labels
-- `get_company_financials` — headline figures and a fiscal-year series by default; full statements with `include: ["statements"]`; officers and human-capital metrics with `include: ["officers"]` and `["human_capital"]`; DuPont and Sloan-style accrual ratios with `include: ["indicators", "dupont", "sloan"]` (see [Include values](#include-values)); `detail: "summary"` (default) or `"full"`
+- `get_company_financials` — headline figures and a fiscal-year series by default; each period carries `doc_submit_date`, the submission date of the filing named by its `doc_id`; full statements with `include: ["statements"]`; officers and human-capital metrics with `include: ["officers"]` and `["human_capital"]`; DuPont and Sloan-style accrual ratios with `include: ["indicators", "dupont", "sloan"]` (see [Include values](#include-values)); `detail: "summary"` (default) or `"full"`
 
 **Comparison and screening**
 - `compare_companies` — side-by-side financial matrix for 2-5 companies from their latest annual securities report
@@ -209,7 +209,7 @@ Get an account and a `kbk_` API key (or use OAuth) at
 - `/kabuken:peer-comparison <company, company, ...>` — side-by-side financials for 2-5 companies
 - `/kabuken:segment-breakdown <company>` — business/geographic segment breakdown for a filing
 
-The `filing-text` skill loads when you ask for risk factors, management discussion or the original filing text; it reads them as filed with `get_filing_text`.
+The `filing-text` skill loads when you ask for the business description, employees, major shareholders, risk factors, management discussion or the original filing text; it reads them as filed with `get_filing_text`.
 
 These skills load when the question matches (English or Japanese):
 

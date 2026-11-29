@@ -14,7 +14,8 @@ argument).
    `search_companies` with `query` for a name, or `get_company` with `id`
    and `id_type: "ticker"` for a ticker. If a name is ambiguous, ask the
    user to pick one.
-2. Call `list_documents` with `entity_code` to list the filings. The
+2. Call `list_documents` with `entity_code` to list the filings. Pass
+   `doc_type_code: "120"` to list annual securities reports only. The
    filings are in `documents`; if `truncated` is true, call again with a
    higher `limit` (up to 100). If the user named a period, pick the
    matching filing. Otherwise use the most recent annual securities
