@@ -47,7 +47,10 @@ EDINET MCP guide: [English](https://kabuken.intellics.ai/docs/en/edinet-mcp/) ·
 - **Ownership.** `get_major_shareholders` returns large-shareholding reports
   (大量保有報告書), and from the latest annual securities report the top
   shareholders (大株主の状況), the owner categories (所有者別状況) and the
-  policy holdings (政策保有株式). See [Ownership](#ownership).
+  policy holdings (政策保有株式). It also returns the related companies
+  named in that report: subsidiaries, affiliates, the parent company and
+  main customers, and the filers that name the company in their own report.
+  See [Ownership](#ownership).
 - **Officers and human capital.** `get_company_financials` returns the
   officers, officer pay, AGM candidates and 人的資本 metrics of the latest
   annual securities report. See [Include values](#include-values).
@@ -137,7 +140,7 @@ Read-only tools, grouped by purpose. None write or modify data.
 - `get_industry_overview` — mean/median/count per ratio for an industry, plus top/bottom 3 companies
 
 **Ownership and risk**
-- `get_major_shareholders` — large-shareholding report (大量保有報告書) data: holder, percentage, shares, filing date; with `include`, also the top shareholders, owner categories and policy holdings of the latest annual securities report (see [Ownership](#ownership))
+- `get_major_shareholders` — large-shareholding report (大量保有報告書) data: holder, percentage, shares, filing date; with `include`, also the top shareholders, owner categories and policy holdings of the latest annual securities report, its related companies (subsidiaries, affiliates, parent, main customers) and the filers that name the company (see [Ownership](#ownership))
 - `get_risk_context` — BOJ policy-rate sensitivity and METI export-control classification for a company
 
 **AI-powered analysis**
@@ -181,6 +184,11 @@ is 4%). A filed `0` is `0`; a blank cell is `null`.
 | `top_holders` | 大株主の状況: rank, holder name and address as filed, shares held, shareholding ratio |
 | `holder_categories` | 所有者別状況: shareholder count, units held and ratio for the seven EDINET owner categories, per share class |
 | `policy_holdings` | 政策保有株式: 特定投資株式 and みなし保有株式 rows with issuer name, shares held and book value for the current and prior year end, holding purpose; `holder_scope` and `scope_counts` separate the company's own holdings from those of its largest holding subsidiaries |
+| `subsidiaries` | 関係会社の状況: consolidated and other subsidiaries named in the latest annual securities report, with name as filed, `ownership_direction`, `ownership_pct` and `ownership_pct_indirect` in percent, `location` and `business` |
+| `affiliates` | Equity-method affiliates and other affiliates of the same report; `edge_type` tells them apart |
+| `parent` | The parent company named in the same report |
+| `customers` | 主要な販売先: main customers with sales amount and share of sales. Table layouts only; customers named in running text are not included |
+| `named_by` | The incoming direction: filers whose latest annual securities report names this company. Only names that matched exactly one company are found |
 
 `get_major_shareholders` also takes `view` for `large_holdings`:
 
@@ -196,6 +204,35 @@ is 4%). A filed `0` is `0`; a blank cell is `null`.
 gives `held_specified_count` and `held_deemed_count`. A year that the filer marked '＊' (below the
 disclosure threshold) carries `not_disclosed_below_threshold: true` with
 null figures. Names are as filed.
+
+The relation parts (`subsidiaries`, `affiliates`, `parent`, `customers`,
+`named_by`) are returned in a `relations` object. `relations_limit` sets the
+rows per relation part (1-100, default 50). At most 100 rows are returned
+across all requested relation parts, shared equally (four parts: 25 each; three parts: 33 each);
+the `limit` of each part shows the value used. `relations_offset` skips rows
+in each part. Relation parts are on the first cursor page only; page them
+with `relations_limit` and `relations_offset`. Each part has `total`,
+`returned`, `offset`, `limit`, `has_more` and `rows`.
+
+- In `subsidiaries`, `affiliates`, `parent` and `customers` rows,
+  `entity_code` is on a row only when `resolution` is `confirmed`, that is,
+  when the name matched exactly one company. An unconfirmed name carries no
+  link. `named_by` rows have no `entity_code` or `resolution`; they carry
+  `filer_entity_code`.
+- `other_unlisted_count` is the count that the filer gave for rows such as
+  他N社. These companies are not listed as rows. Only `subsidiaries`,
+  `affiliates`, `parent` and `customers` have it; `named_by` does not.
+- `relations: null`, with a `notes` entry, means that no parsed annual
+  securities report is stored for the company. It does not mean that the
+  company has no subsidiaries, affiliates, parent or customers. A part with
+  `total` 0 means that the parsed report lists none. If `named_by` was also
+  requested, `relations` then carries only `named_by`, and `notes` names the
+  absent parts.
+- `named_by` rows are from the side of the filer: `ownership_direction`
+  `held` means the filer holds this company, `held_by` means this company
+  holds the filer. `named_by` does not need a parsed annual report of this
+  company. An empty or short `named_by` does not prove that no other filer
+  names the company.
 
 ## Account
 
@@ -215,7 +252,7 @@ These skills load when the question matches (English or Japanese):
 
 - `find-a-fact` — one line item, note figure or cover-page item of a filing, by keyword or step by step with `get_financial_facts`
 - `people-and-governance` — officers, officer pay, AGM candidates, board gender mix and human-capital metrics with `get_company_financials`
-- `ownership` — large-shareholding reports, top shareholders, owner categories and policy holdings with `get_major_shareholders`
+- `ownership` — large-shareholding reports, top shareholders, owner categories, policy holdings and related companies (subsidiaries, affiliates, parent, main customers, and the filers that name the company) with `get_major_shareholders`
 - `analysis-models` — DuPont 3-step ROE decomposition and Sloan-style cash-flow accrual ratio per fiscal year with `get_company_financials`
 
 ## Attribution
