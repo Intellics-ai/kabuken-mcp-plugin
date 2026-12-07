@@ -1,6 +1,6 @@
 ---
 name: ownership
-description: Show who owns a Japanese listed company and which shares it holds itself, with get_major_shareholders: large-shareholding reports, the top shareholders, shareholder categories, cross-shareholdings (policy holdings) and the related companies of the annual report (subsidiaries, affiliates, parent, main customers, and the filers that name the company). Use for "major shareholders", "largest holders", "foreign ownership", "cross-shareholdings", "subsidiaries", "affiliates", "parent company", "main customers"; also for 「大株主」「大量保有報告書」「所有者別状況」「外国人持株比率」「政策保有株式」「持ち合い株」「特定投資株式」「みなし保有株式」「関係会社」「子会社」「関連会社」「親会社」「主要な販売先」.
+description: Show who owns a Japanese listed company and which shares it holds itself, with get_major_shareholders: large-shareholding reports, the top shareholders, shareholder categories, cross-shareholdings (policy holdings) and the related companies of the annual report (subsidiaries, affiliates, parent, main customers, and the filers that name the company). Use for "major shareholders", "largest holders", "foreign ownership", "cross-shareholdings", "subsidiaries", "affiliates", "parent company", "main customers"; also for 「大株主」「大量保有報告書」「所有者別状況」「外国人持株比率」「政策保有株式」「持ち合い株」「特定投資株式」「みなし保有株式」「関係会社」「子会社」「連結子会社」「関連会社」「持分法適用会社」「親会社」「主要な販売先」.
 ---
 
 # Ownership
@@ -36,7 +36,10 @@ Example questions:
    For "who owns it", use `["top_holders", "large_holdings"]`. For
    cross-shareholdings, use `["policy_holdings"]`. For group structure, use
    `["subsidiaries", "affiliates", "parent"]`. For "which filers name this
-   company as a customer, subsidiary or affiliate", use `["named_by"]`.
+   company as a subsidiary or affiliate", use `["named_by"]`. For "which
+   filers name this company as a main customer", use `["named_by"]`, then
+   keep the rows whose `edge_type` is `major_customer`. Say that the list
+   may be incomplete.
    For `large_holdings`, `view` selects the shape. `view: "reports"` (the
    default) lists every report row. `view: "latest_per_filer"` returns one row
    per filer under `large_holdings.holders`: the latest ratio, the ratio on
@@ -95,13 +98,16 @@ Example questions:
     `equity_method_affiliate` or `other_affiliate`.
   - `customers` rows: `sales_amount_raw`, `sales_amount_jpy`,
     `sales_share_pct`, `fiscal_period` and `is_current_period`.
-  - `entity_code` is on a row only when `resolution` is `confirmed` (the
-    name matched exactly one company). To answer "listed subsidiaries",
+  - In `subsidiaries`, `affiliates`, `parent` and `customers` rows,
+    `entity_code` is on a row only when `resolution` is `confirmed` (the
+    name matched exactly one company). `named_by` rows have no
+    `entity_code` or `resolution`; they carry `filer_entity_code`. To answer "listed subsidiaries",
     use the rows that have `entity_code`. A row without `entity_code`
     carries no link; do not say that the company is unlisted.
   - `other_unlisted_count` is the count that the filer gave for rows such
     as 他N社. These companies are not in `rows`. Give this count with the
-    list.
+    list. Only `subsidiaries`, `affiliates`, `parent` and `customers` have
+    it; `named_by` does not.
   - `named_by` rows: `filer_entity_code`, `filer_name_ja`, `filer_name_en`,
     the `doc_id` and `period_end` of the filing of the filer, `name` as the
     filer wrote it, `edge_type` and the ownership or customer fields. All

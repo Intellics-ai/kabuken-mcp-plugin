@@ -208,17 +208,20 @@ null figures. Names are as filed.
 The relation parts (`subsidiaries`, `affiliates`, `parent`, `customers`,
 `named_by`) are returned in a `relations` object. `relations_limit` sets the
 rows per relation part (1-100, default 50). At most 100 rows are returned
-across all requested relation parts, shared equally (four parts: 25 each);
+across all requested relation parts, shared equally (four parts: 25 each; three parts: 33 each);
 the `limit` of each part shows the value used. `relations_offset` skips rows
 in each part. Relation parts are on the first cursor page only; page them
 with `relations_limit` and `relations_offset`. Each part has `total`,
 `returned`, `offset`, `limit`, `has_more` and `rows`.
 
-- `entity_code` is on a row only when `resolution` is `confirmed`, that is,
+- In `subsidiaries`, `affiliates`, `parent` and `customers` rows,
+  `entity_code` is on a row only when `resolution` is `confirmed`, that is,
   when the name matched exactly one company. An unconfirmed name carries no
-  link.
+  link. `named_by` rows have no `entity_code` or `resolution`; they carry
+  `filer_entity_code`.
 - `other_unlisted_count` is the count that the filer gave for rows such as
-  他N社. These companies are not listed as rows.
+  他N社. These companies are not listed as rows. Only `subsidiaries`,
+  `affiliates`, `parent` and `customers` have it; `named_by` does not.
 - `relations: null`, with a `notes` entry, means that no parsed annual
   securities report is stored for the company. It does not mean that the
   company has no subsidiaries, affiliates, parent or customers. A part with
