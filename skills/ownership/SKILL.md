@@ -1,11 +1,20 @@
 ---
 name: ownership
-description: Show who owns a Japanese listed company and which shares it holds itself, with get_major_shareholders: large-shareholding reports, the top shareholders, shareholder categories and cross-shareholdings (policy holdings). Use for "major shareholders", "largest holders", "foreign ownership", "cross-shareholdings"; also for 「大株主」「大量保有報告書」「所有者別状況」「外国人持株比率」「政策保有株式」「持ち合い株」「特定投資株式」「みなし保有株式」.
+description: Show who owns a Japanese listed company and which shares it holds itself, with get_major_shareholders: large-shareholding reports, the top shareholders, shareholder categories, cross-shareholdings (policy holdings) and the related companies of the annual report (subsidiaries, affiliates, parent, main customers, and the filers that name the company). Use for "major shareholders", "largest holders", "foreign ownership", "cross-shareholdings", "subsidiaries", "affiliates", "parent company", "main customers"; also for 「大株主」「大量保有報告書」「所有者別状況」「外国人持株比率」「政策保有株式」「持ち合い株」「特定投資株式」「みなし保有株式」「関係会社」「子会社」「関連会社」「親会社」「主要な販売先」.
 ---
 
 # Ownership
 
 Input: one company name, ticker or EDINET entity code, and the question.
+
+Example questions:
+
+- "Who are the major shareholders of Nintendo?" /
+  「任天堂の大株主を教えてください。」
+- "Which companies are Toyota's listed subsidiaries and affiliates?" /
+  「トヨタ自動車の上場している子会社と関連会社はどこですか。」
+- "Which filers name Toyota as a main customer?" /
+  「トヨタ自動車を主要な販売先として記載している会社はどこですか。」
 
 ## Tool calls in order
 
@@ -19,9 +28,15 @@ Input: one company name, ticker or EDINET entity code, and the question.
    - `top_holders`: the 大株主の状況 table of the latest annual report;
    - `holder_categories`: the 所有者別状況 table (owner categories);
    - `policy_holdings`: the 政策保有株式 tables (shares the company holds in
-     other companies).
+     other companies);
+   - `subsidiaries`, `affiliates`, `parent`, `customers`: the related
+     companies named in the latest annual report (関係会社の状況 and
+     主要な販売先);
+   - `named_by`: the filers whose latest annual report names this company.
    For "who owns it", use `["top_holders", "large_holdings"]`. For
-   cross-shareholdings, use `["policy_holdings"]`.
+   cross-shareholdings, use `["policy_holdings"]`. For group structure, use
+   `["subsidiaries", "affiliates", "parent"]`. For "which filers name this
+   company as a customer, subsidiary or affiliate", use `["named_by"]`.
    For `large_holdings`, `view` selects the shape. `view: "reports"` (the
    default) lists every report row. `view: "latest_per_filer"` returns one row
    per filer under `large_holdings.holders`: the latest ratio, the ratio on
@@ -33,6 +48,12 @@ Input: one company name, ticker or EDINET entity code, and the question.
    `cursor` set to `next_cursor` and the same `entity_code`, `include`,
    `limit` and `detail`. Cursor pages return only the paged lists; read
    `top_holders` and `holder_categories` from the first page.
+5. Relation parts do not use `cursor`. `relations_limit` sets the rows per
+   relation part (1-100, default 50). At most 100 rows are returned across
+   all requested relation parts, shared equally; the `limit` of each part
+   shows the value used. If `has_more` is true and the user wants more rows,
+   call again with `relations_offset`. Request fewer relation parts to get
+   more rows per part.
 
 ## Reading the parts
 
@@ -63,6 +84,31 @@ Input: one company name, ticker or EDINET entity code, and the question.
     most 40 rows, even with a higher `limit`.
   - A figure filed in another context (for example the filing date) is in
     `other_context_facts`, not in `current` or `prior`.
+- Relation parts are in `relations`, with `source` (`doc_id` and
+  `period_end` of the annual report) and one entry per requested part. Each
+  part has `total`, `returned`, `offset`, `limit`, `has_more` and `rows`.
+  - `subsidiaries`, `affiliates` and `parent` rows: `name` as filed,
+    `edge_type`, `resolution`, `ownership_direction` (`held`: the company
+    holds the other company; `held_by`: the other company holds the
+    company), `ownership_pct` and `ownership_pct_indirect` in percent,
+    `location`, `business` and `section`. In `affiliates`, `edge_type` is
+    `equity_method_affiliate` or `other_affiliate`.
+  - `customers` rows: `sales_amount_raw`, `sales_amount_jpy`,
+    `sales_share_pct`, `fiscal_period` and `is_current_period`.
+  - `entity_code` is on a row only when `resolution` is `confirmed` (the
+    name matched exactly one company). To answer "listed subsidiaries",
+    use the rows that have `entity_code`. A row without `entity_code`
+    carries no link; do not say that the company is unlisted.
+  - `other_unlisted_count` is the count that the filer gave for rows such
+    as 他N社. These companies are not in `rows`. Give this count with the
+    list.
+  - `named_by` rows: `filer_entity_code`, `filer_name_ja`, `filer_name_en`,
+    the `doc_id` and `period_end` of the filing of the filer, `name` as the
+    filer wrote it, `edge_type` and the ownership or customer fields. All
+    are from the side of the filer: `ownership_direction` `held` means the
+    filer holds this company, `held_by` means this company holds the filer.
+    For "who names this company as a main customer", keep the rows whose
+    `edge_type` is `major_customer`.
 - `units` names the unit of each figure. `book_value` carries its currency.
 - `source_filing` names the annual report. `amended_by` names an amendment
   (訂正) only when it changed a returned part.
@@ -72,9 +118,22 @@ Input: one company name, ticker or EDINET entity code, and the question.
 - A year whose figures the filer replaced by '＊' (below the disclosure
   threshold) has `not_disclosed_below_threshold: true` and `null` figures.
   Say "below the disclosure threshold", not zero or missing.
-- Names are as filed, line breaks included. The EDINET codes of holders and
-  issuers are not resolved; do not match a name to a company without
-  checking it with `search_companies`.
+- Names are as filed, line breaks included. The EDINET codes of holders
+  (`top_holders`, `large_holdings`) and issuers (`policy_holdings`) are not
+  resolved; do not match such a name to a company without checking it with
+  `search_companies`. This limit applies to holders and issuers only. A
+  relation row has `entity_code` when its `resolution` is `confirmed`.
+- `relations: null` with a `notes` entry means that no parsed annual report
+  is stored for the company. Say that the related-company data is not
+  available. Do not say that the company has no subsidiaries, affiliates,
+  parent or customers. A part with `total` 0 means that the parsed report
+  lists none. If `named_by` was also requested, `relations` then carries
+  only `named_by`; read `notes` for the parts that are absent.
+- `customers` come from table layouts only. Customers that the report names
+  only in running text are not included.
+- `named_by` finds only names that matched exactly one company. An empty or
+  short `named_by` is not proof that no other filer names the company. Say
+  so when you give the list.
 - Large-shareholding reports and the annual-report tables have different
   dates. Give the date of each figure.
 - If the company has no annual report, the annual-report parts are `null`
