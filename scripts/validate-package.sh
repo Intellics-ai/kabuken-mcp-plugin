@@ -46,6 +46,9 @@ missing=$(jq -r "$oai.review.test_cases.positive[] | select((.description // \"\
 # after 質問の例) in the ja-JP description.
 n_prompts=$(jq "$oai.interface.defaultPrompt // [] | length" plugin.json)
 [ "$n_prompts" -le 3 ] || err "defaultPrompt has $n_prompts prompts; OpenAI allows at most 3"
+if ! jq -r "$oai.publication.translations[\"ja-JP\"].description // \"\"" plugin.json | grep -qxF '質問の例:'; then
+  err 'ja-JP description has no line "質問の例:" (half-width colon); the example-question checks find their lines by it (field extensions["com.openai"].publication.translations["ja-JP"].description)'
+fi
 n_ja_prompts=$(jq -r "$oai.publication.translations[\"ja-JP\"].description // \"\"" plugin.json \
   | awk '/^質問の例/ {on=1; next} on && /^・/ {n++} on && !/^・/ {on=0} END {print n+0}')
 [ "$n_ja_prompts" -le 3 ] || err "ja-JP description lists $n_ja_prompts example questions; OpenAI allows at most 3"
