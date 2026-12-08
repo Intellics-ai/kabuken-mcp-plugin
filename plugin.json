@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kabuken",
-  "version": "2.3.3",
-  "description": "Financial data from the official EDINET filings of Japanese listed companies, with the source filing for each figure. No stock prices or investment advice.",
+  "version": "2.3.4",
+  "description": "Financial data on Japanese stocks from the official EDINET filings of listed companies: statements, shareholders, subsidiaries, affiliates, parent company and main customers, with the source filing for each figure. No stock prices or investment advice.",
   "author": {
     "name": "Intellics K.K.",
     "url": "https://kabuken.intellics.ai"
@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Kabuken",
         "shortDescription": "Japanese company filings data",
-        "longDescription": "Kabuken gives you financial data on Japanese listed companies. Find a company by name, then get its financial statements, business and geographic segments, filing list and any single figure in a filing. It also shows who owns the company (large-shareholding reports, top shareholders, owner categories and policy holdings), the related companies named in its annual report (subsidiaries, affiliates, parent company and main customers) and its officers, officer pay and human-capital metrics such as the ratio of female managers, male childcare leave and the gender pay gap. It also computes a DuPont decomposition of ROE and a Sloan-style accrual ratio from filing figures. You can also compare two to five companies side by side. Data from official EDINET filings, with the source filing for each figure. No stock prices or investment advice. A Kabuken account is required; you sign in with Google.",
+        "longDescription": "Kabuken gives you financial data on Japanese listed companies, for research on Japanese stocks. Find a company by name, then get its financial statements, business and geographic segments, filing list and any single figure in a filing. It also shows who owns the company (large-shareholding reports, top shareholders, owner categories and policy holdings), the related companies named in its annual securities report (subsidiaries, affiliates, parent company and main customers), the filers whose reports name the company, and its officers, officer pay and human-capital metrics such as the ratio of female managers, male childcare leave and the gender pay gap. It also computes a DuPont decomposition of ROE and a Sloan-style accrual ratio from filing figures. You can also compare two to five companies side by side. Data from official EDINET filings, with the source filing for each figure. No stock prices or investment advice. A Kabuken account is required; you sign in with Google.",
         "developerName": "Intellics K.K.",
         "category": "Finance",
         "capabilities": [
@@ -36,7 +36,7 @@
           "Find one figure in a filing step by step",
           "Show segment breakdowns",
           "Show top shareholders, owner categories and policy holdings",
-          "Show subsidiaries, affiliates, parent company and main customers",
+          "Show subsidiaries, affiliates, parent company and main customers, and which filers name a company",
           "Show officers, officer pay and human-capital metrics",
           "Compare companies side by side",
           "Break ROE into DuPont components and show cash-flow accruals",
@@ -118,11 +118,11 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Kabuken 2.3.3: get_major_shareholders also returns the related companies named in the latest annual securities report: subsidiaries, affiliates, the parent company and main customers (関係会社の状況, 主要な販売先), and the filers whose report names the company (named_by). The ownership skill covers these parts. See the What's new page: https://kabuken.intellics.ai/docs/en/whats-new/",
+        "release_notes": "Kabuken 2.3.4: listing texts updated to say Japanese stocks and to name the related companies (subsidiaries, affiliates, parent company, main customers) and the filers that name a company. No tool change.",
         "translations": {
           "ja-JP": {
             "subtitle": "日本の上場企業の開示データ",
-            "description": "Kabuken（カブケン）は、日本の上場企業の財務データを提供します。会社名で企業を検索し、財務諸表、事業別・地域別のセグメント情報、提出書類の一覧、提出書類の中の個別の数値を取得できます。大量保有報告書、大株主の状況、所有者別状況、政策保有株式から企業の株主構成を示し、有価証券報告書に記載された関係会社（子会社、関連会社、親会社）と主要な販売先、役員、役員報酬、女性管理職比率・男性育休取得率・男女の賃金の差異などの人的資本の指標も表示します。提出書類の数値からROEのデュポン分解とSloan型のアクルーアル比率も算出します。2社から5社までを並べて比較することもできます。データはEDINETの公式な提出書類に基づき、各数値には出典となる書類を示します。株価や投資助言は提供しません。Kabukenのアカウントが必要です（Googleでサインイン）。\n\n主な機能:\n・日本の上場企業を検索\n・EDINET提出書類から財務諸表を表示\n・提出書類の中の数値を段階的に検索\n・セグメント別の内訳を表示\n・大株主、所有者別状況、政策保有株式を表示\n・子会社、関連会社、親会社、主要な販売先を表示\n・役員、役員報酬、人的資本の指標を表示\n・複数の企業を並べて比較\n・企業の提出書類を一覧表示\n・主要な設備の所在国と都道府県を集計\n\n質問の例:\n・トヨタ自動車の直近の有価証券報告書の売上高と営業利益を、出典の書類とあわせて教えてください。\n・電機メーカーを最新の有価証券報告書の営業利益率でスクリーニングして、各数値の出典書類も示して\n・トヨタの男女の賃金の差異と取締役の一覧は？"
+            "description": "Kabuken（カブケン）は、日本株（日本の上場企業）の財務データを提供します。会社名で企業を検索し、財務諸表、事業別・地域別のセグメント情報、提出書類の一覧、提出書類の中の個別の数値を取得できます。大量保有報告書、大株主の状況、所有者別状況、政策保有株式から企業の株主構成を示し、有価証券報告書に記載された関係会社（子会社、関連会社、親会社）と主要な販売先、その企業を記載している提出会社、役員、役員報酬、女性管理職比率・男性育休取得率・男女の賃金の差異などの人的資本の指標も表示します。提出書類の数値からROEのデュポン分解とSloan型のアクルーアル比率も算出します。2社から5社までを並べて比較することもできます。データはEDINETの公式な提出書類に基づき、各数値には出典となる書類を示します。株価や投資助言は提供しません。Kabukenのアカウントが必要です（Googleでサインイン）。\n\n主な機能:\n・日本の上場企業を検索\n・EDINET提出書類から財務諸表を表示\n・提出書類の中の数値を段階的に検索\n・セグメント別の内訳を表示\n・大株主、所有者別状況、政策保有株式を表示\n・子会社、関連会社、親会社、主要な販売先と、その企業を記載している提出会社を表示\n・役員、役員報酬、人的資本の指標を表示\n・複数の企業を並べて比較\n・企業の提出書類を一覧表示\n・主要な設備の所在国と都道府県を集計\n\n質問の例:\n・トヨタ自動車の直近の有価証券報告書の売上高と営業利益を、出典の書類とあわせて教えてください。\n・電機メーカーを最新の有価証券報告書の営業利益率でスクリーニングして、各数値の出典書類も示して\n・トヨタの男女の賃金の差異と取締役の一覧は？"
           }
         }
       }
