@@ -269,6 +269,18 @@ for n in 128 129; do
   rm -rf "$dir"
 done
 
+# Fail closed: a ja-JP description without the exact heading 質問の例: must fail,
+# because the example-question checks find their lines by that heading.
+dir=$(copy_repo)
+jq '.extensions["com.openai"].publication.translations["ja-JP"].description |= sub("質問の例:"; "質問の例：")' plugin.json > "$dir/plugin.json"
+out=$(bash "$dir/scripts/validate-package.sh" 2>&1)
+if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'ja-JP description has no line "質問の例:"'; then
+  pass "a ja-JP description with a changed example-question heading fails validation"
+else
+  fail "a ja-JP description with a changed example-question heading passes validation"
+fi
+rm -rf "$dir"
+
 # Other documented limits: shortDescription 30, capability label 120, ja-JP subtitle 30.
 dir=$(copy_repo)
 jq '.extensions["com.openai"].interface.shortDescription = "Japanese company filings data!!" | .extensions["com.openai"].interface.capabilities[0] = ("c" * 121) | .extensions["com.openai"].publication.translations["ja-JP"].subtitle = ("あ" * 31)' plugin.json > "$dir/plugin.json"
