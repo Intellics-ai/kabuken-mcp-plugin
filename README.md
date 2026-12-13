@@ -57,6 +57,13 @@ EDINET MCP guide: [English](https://kabuken.intellics.ai/docs/en/edinet-mcp/) ·
 - **Analysis models.** `get_company_financials` computes a DuPont 3-step
   decomposition of ROE and a Sloan-style cash-flow accrual ratio per fiscal
   year from filing figures. See [Include values](#include-values).
+- **Funds.** `search_funds` finds Japanese investment funds (投資信託,
+  including ETFs and index funds) by name, management company, fund code or
+  ETF securities code. `get_fund` returns the fees (trust fee, entry fee,
+  redemption fee, amount kept on redemption), size, unit flows, holdings,
+  allocation, distributions and filing list of one fund, read from its
+  EDINET filings with the source filing for each figure. See
+  [Funds](#funds).
 - **One fact at a time.** `get_financial_facts` finds one figure in a filing
   by keyword, or step by step from the filing outline down to the fact.
 - **OAuth sign-in for Claude and ChatGPT.** Claude and ChatGPT connect with
@@ -65,7 +72,7 @@ EDINET MCP guide: [English](https://kabuken.intellics.ai/docs/en/edinet-mcp/) ·
 - **Skill pack.** This repository is a plugin for Claude Code and a plugin
   package for ChatGPT and Codex, with skills for common tasks (company
   snapshot, peer comparison, segment breakdown, finding a fact, people and
-  governance, ownership).
+  governance, ownership, funds).
 
 ## Install
 
@@ -147,6 +154,10 @@ Read-only tools, grouped by purpose. None write or modify data.
 - `get_document_summary` — AI-generated summary of a filing
 - `analyze_document` — free-text Q&A grounded in a specific filing
 
+**Funds**
+- `search_funds` — find Japanese investment funds (投資信託, including ETFs) by fund name, management company, fund code or ETF securities code; `all_funds: true` searches every fund on the EDINET fund list, `index_only: true` keeps index funds
+- `get_fund` — fees, size, flows, holdings, allocation, distributions and filings of one fund by `fund_code`, read from its EDINET filings (see [Funds](#funds))
+
 **Data quality**
 - `report_data_issue` — report a figure that looks wrong, with the filing it came from
 
@@ -219,6 +230,10 @@ with `relations_limit` and `relations_offset`. Each part has `total`,
   when the name matched exactly one company. An unconfirmed name carries no
   link. `named_by` rows have no `entity_code` or `resolution`; they carry
   `filer_entity_code`.
+- `subsidiaries`, `affiliates`, `parent` and `named_by` rows carry `capital`
+  (資本金 or 出資金, the cell as filed) and `capital_unit` (its unit as filed,
+  for example `千米ドル`). The amount is never converted. `capital_unit` is
+  null when the filing states no unit or the cell has no amount.
 - `other_unlisted_count` is the count that the filer gave for rows such as
   他N社. These companies are not listed as rows. Only `subsidiaries`,
   `affiliates`, `parent` and `customers` have it; `named_by` does not.
@@ -233,6 +248,35 @@ with `relations_limit` and `relations_offset`. Each part has `total`,
   holds the filer. `named_by` does not need a parsed annual report of this
   company. An empty or short `named_by` does not prove that no other filer
   names the company.
+
+## Funds
+
+`search_funds` takes `query` (fund name in Japanese or English, management
+company name, fund code or ETF securities code), `index_only`, `all_funds`
+and `limit`. Each match has `fund_code`, `series_no`, `name_ja`,
+`name_ja_as_listed`, `manager`, `benchmark_name`, `is_index` with
+`index_basis`, `fund_kind`, `coverage` and, where filings of the fund are
+held, `latest_period_end` and `net_assets`.
+
+`get_fund` takes `fund_code`, `series_no`, `include`, `periods`, `limit` and
+`cursor`:
+
+| Value | What it returns |
+| --- | --- |
+| `fees` | Default. Trust fee (信託報酬) with `rate_incl_pct_basis`, `current_rate`, `tiers` and `tiers_basis`; purchase fee (購入時手数料); redemption fee (換金手数料); amount kept in the fund on redemption (信託財産留保額) with `is_maximum` and `current_rate`; `effective_total_incl_pct` (実質的な負担). Each carries the quoted filing sentence |
+| `size` | Default. Net assets in yen at `period_end` from XBRL; `net_assets_text`, `units_outstanding`, `nav_per_unit` and `nav_per_n_units` from the filing text with their own `as_of` date; older periods from the net assets history table (純資産の推移) |
+| `flows` | Units created and redeemed per period |
+| `holdings` | Major holdings as filed, paged with `limit` and `cursor`; `level` is `fund` or `mother_fund` |
+| `allocation` | Allocation by country, asset type or industry; `is_derivative` and `is_sum_of_rows` mark rows that are not plain weights |
+| `distributions` | Distributions per unit on the unit basis the filing states; `period_unknown` holds rows without a period |
+| `filings` | The fund filings held |
+
+Rates are annual rates in percent including tax, as filed. Amounts per unit
+are on the unit basis the filing states and are never converted. `is_index`
+is `null` when the flag comes from the fund name alone and no filing of the
+fund is loaded. `coverage` `not_loaded` means that no filing of the fund is
+loaded and the reply holds the EDINET fund list data only. Daily NAV, index
+levels and index constituents are not in filings and are not returned.
 
 ## Account
 
@@ -253,6 +297,7 @@ These skills load when the question matches (English or Japanese):
 - `find-a-fact` — one line item, note figure or cover-page item of a filing, by keyword or step by step with `get_financial_facts`
 - `people-and-governance` — officers, officer pay, AGM candidates, board gender mix and human-capital metrics with `get_company_financials`
 - `ownership` — large-shareholding reports, top shareholders, owner categories, policy holdings and related companies (subsidiaries, affiliates, parent, main customers, and the filers that name the company) with `get_major_shareholders`
+- `funds` — fees, size, flows, holdings, allocation and distributions of Japanese investment funds with `search_funds` and `get_fund`
 - `analysis-models` — DuPont 3-step ROE decomposition and Sloan-style cash-flow accrual ratio per fiscal year with `get_company_financials`
 
 ## Attribution

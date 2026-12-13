@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kabuken",
-  "version": "2.3.5",
+  "version": "2.4.0",
   "description": "Financial data on Japanese stocks from the official EDINET filings of listed companies: statements, shareholders, subsidiaries, affiliates, parent company and main customers, with the source filing for each figure. No stock prices or investment advice.",
   "author": {
     "name": "Intellics K.K.",
@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Kabuken",
         "shortDescription": "Japanese company filings data",
-        "longDescription": "Kabuken gives you financial data on Japanese listed companies, for research on Japanese stocks. Find a company by name, then get its financial statements, business and geographic segments, filing list and any single figure in a filing. It also shows who owns the company (large-shareholding reports, top shareholders and owner categories), the policy shareholdings the company holds, the related companies named in its annual securities report (subsidiaries, affiliates, parent company and main customers), the filers whose reports name the company, and its officers, officer pay and human-capital metrics such as the ratio of female managers, male childcare leave and the gender pay gap. It also computes a DuPont decomposition of ROE and a Sloan-style accrual ratio from filing figures. You can also compare two to five companies side by side. Data from official EDINET filings, with the source filing for each figure. No stock prices or investment advice. A Kabuken account is required; you sign in with Google.",
+        "longDescription": "Kabuken gives you financial data on Japanese listed companies, for research on Japanese stocks. Find a company by name, then get its financial statements, business and geographic segments, filing list and any single figure in a filing. It also shows who owns the company (large-shareholding reports, top shareholders and owner categories), the policy shareholdings the company holds, the related companies named in its annual securities report (subsidiaries, affiliates, parent company and main customers), the filers whose reports name the company, and its officers, officer pay and human-capital metrics such as the ratio of female managers, male childcare leave and the gender pay gap. It also computes a DuPont decomposition of ROE and a Sloan-style accrual ratio from filing figures. For Japanese investment funds (投資信託, including ETFs and index funds), it shows fees, size, flows, holdings, allocation and distributions from the fund filings. You can also compare two to five companies side by side. Data from official EDINET filings, with the source filing for each figure. No stock prices or investment advice. A Kabuken account is required; you sign in with Google.",
         "developerName": "Intellics K.K.",
         "category": "Finance",
         "capabilities": [
@@ -40,6 +40,7 @@
           "Show officers, officer pay and human-capital metrics",
           "Compare companies side by side",
           "Break ROE into DuPont components and show cash-flow accruals",
+          "Show fees, size and holdings of Japanese investment funds",
           "List company filings",
           "Summarize a company's major facilities by country and prefecture"
         ],
@@ -70,10 +71,10 @@
               "expected_behavior": "Resolves Nintendo (7974) to its entity code and calls get_company_financials once with include indicators, dupont and sloan. Shows one row per fiscal year with the doc_id and fiscal year end: net margin, asset turnover, equity multiplier and ROE, then the accrual ratio. States the averaging basis (average of opening and closing balances, or closing only), shows the reported ROE and the difference from it, and names any missing input instead of estimating it. Does not call any figure good or bad and gives no investment advice."
             },
             {
-              "description": "Latest annual revenue and operating income, with the source filing.",
-              "prompt": "What were Sony Group's revenue and operating income in its latest annual report?",
-              "tools_triggered": "search_companies, get_company_financials",
-              "expected_behavior": "Resolves Sony Group Corporation to its entity code, then returns revenue and operating income for the latest annual period from its EDINET filing. State the fiscal period and cite the source EDINET filing by its doc_id for every figure. Does not estimate any figure or add a stock price, market cap or valuation ratio."
+              "description": "Fees and size of a Japanese index fund from its EDINET filings.",
+              "prompt": "What are the trust fee, the other fees and the net assets of the eMAXIS Slim All Country fund (オルカン)?",
+              "tools_triggered": "search_funds, get_fund",
+              "expected_behavior": "Calls search_funds with the fund name and picks the fund (fund_code) from the matches, asking the user if several funds match. Calls get_fund with that fund_code and the default include (fees and size). Gives the trust fee (信託報酬) as an annual rate in percent including tax, says whether the filing states it as a maximum (rate_incl_pct_basis) and gives current_rate with its date when filed; also the purchase fee, redemption fee, amount kept in the fund on redemption and effective total burden when filed. Gives net assets in yen with period_end and the doc_id of the source filing. If coverage is not_loaded, says that no filing of this fund is loaded and gives no figure. Does not convert amounts per unit, does not compare the fund with others as better or worse, and gives no investment advice."
             },
             {
               "description": "Business and geographic segment breakdown from one filing.",
@@ -118,11 +119,11 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Kabuken 2.3.5: new example questions (latest annual report figures with the source filing, a two-company margin comparison, gender pay gap and directors). Skills no longer refer to a per-company availability flag. No tool change.",
+        "release_notes": "Kabuken 2.4.0: fund tools. search_funds and get_fund show fees, size, flows, holdings, allocation and distributions of Japanese investment funds from their EDINET filings; related companies now show capital with its unit as filed. Details: https://kabuken.intellics.ai/docs/en/whats-new/",
         "translations": {
           "ja-JP": {
             "subtitle": "日本の上場企業の開示データ",
-            "description": "Kabuken（カブケン）は、日本株の調査に使える、日本の上場企業の財務データを提供します。会社名で企業を検索し、財務諸表、事業別・地域別のセグメント情報、提出書類の一覧、提出書類の中の個別の数値を取得できます。大量保有報告書、大株主の状況、所有者別状況をもとに企業の株主構成を示し、その企業が保有する政策保有株式も表示します。有価証券報告書に記載された関係会社（子会社、関連会社、親会社）と主要な販売先、その企業を報告書に記載している提出会社も表示します。役員、役員報酬、女性管理職比率・男性育休取得率・男女の賃金の差異などの人的資本の指標も確認できます。提出書類の数値からROEのデュポン分解とSloan型のアクルーアル比率も算出します。2社から5社までを並べて比較することもできます。データはEDINETの公式な提出書類に基づき、各数値には出典となる書類を示します。株価や投資助言は提供しません。Kabukenのアカウントが必要です（Googleでサインイン）。\n\n主な機能:\n・日本の上場企業を検索\n・EDINET提出書類から財務諸表を表示\n・提出書類の中の数値を段階的に検索\n・セグメント別の内訳を表示\n・大株主、所有者別状況、政策保有株式を表示\n・子会社、関連会社、親会社、主要な販売先と、その企業を記載している提出会社を表示\n・役員、役員報酬、人的資本の指標を表示\n・複数の企業を並べて比較\n・ROEのデュポン分解とアクルーアル比率を表示\n・企業の提出書類を一覧表示\n・主要な設備の所在国と都道府県を集計\n\n質問の例:\n・トヨタ自動車の直近の有価証券報告書の売上高と営業利益を、出典の書類とあわせて教えてください。\n・トヨタ自動車と本田技研工業の直近の有価証券報告書から営業利益率を比べ、各数値の出典の書類も示してください。\n・トヨタ自動車の男女間賃金格差と取締役はどのような状況ですか。出典の有価証券報告書も示してください。"
+            "description": "Kabuken（カブケン）は、日本株の調査に使える、日本の上場企業の財務データを提供します。会社名で企業を検索し、財務諸表、事業別・地域別のセグメント情報、提出書類の一覧、提出書類の中の個別の数値を取得できます。大量保有報告書、大株主の状況、所有者別状況をもとに企業の株主構成を示し、その企業が保有する政策保有株式も表示します。有価証券報告書に記載された関係会社（子会社、関連会社、親会社）と主要な販売先、その企業を報告書に記載している提出会社も表示します。役員、役員報酬、女性管理職比率・男性育休取得率・男女の賃金の差異などの人的資本の指標も確認できます。提出書類の数値からROEのデュポン分解とSloan型のアクルーアル比率も算出します。投資信託（ETFとインデックスファンドを含む）は、ファンドの提出書類をもとに、信託報酬などの手数料、純資産総額、資金の流れ、組入銘柄、資産配分、分配金を表示します。2社から5社までを並べて比較することもできます。データはEDINETの公式な提出書類に基づき、各数値には出典となる書類を示します。株価や投資助言は提供しません。Kabukenのアカウントが必要です（Googleでサインイン）。\n\n主な機能:\n・日本の上場企業を検索\n・EDINET提出書類から財務諸表を表示\n・提出書類の中の数値を段階的に検索\n・セグメント別の内訳を表示\n・大株主、所有者別状況、政策保有株式を表示\n・子会社、関連会社、親会社、主要な販売先と、その企業を記載している提出会社を表示\n・役員、役員報酬、人的資本の指標を表示\n・複数の企業を並べて比較\n・ROEのデュポン分解とアクルーアル比率を表示\n・投資信託の手数料、純資産総額、組入銘柄を表示\n・企業の提出書類を一覧表示\n・主要な設備の所在国と都道府県を集計\n\n質問の例:\n・トヨタ自動車の直近の有価証券報告書の売上高と営業利益を、出典の書類とあわせて教えてください。\n・トヨタ自動車と本田技研工業の直近の有価証券報告書から営業利益率を比べ、各数値の出典の書類も示してください。\n・トヨタ自動車の男女間賃金格差と取締役はどのような状況ですか。出典の有価証券報告書も示してください。"
           }
         }
       }

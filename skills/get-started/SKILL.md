@@ -43,7 +43,10 @@ description: Look up a Japanese listed company in Kabuken and get figures from i
    - `get_major_shareholders` (`entity_code`, optional `include`) for
      large-shareholding reports, the top shareholders, owner categories,
      policy holdings and related companies (subsidiaries, affiliates, parent,
-     main customers); see the `ownership` skill.
+     main customers); see the `ownership` skill;
+   - for a Japanese investment fund (投資信託, ETF, index fund) use
+     `search_funds` (`query`) and `get_fund` (`fund_code`) instead of the
+     company tools; see the `funds` skill.
 4. State the period and the source filing for every figure.
 5. Kabuken has no stock prices and gives no investment advice. Do not add
    a price, market cap or valuation ratio.
