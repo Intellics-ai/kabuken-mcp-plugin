@@ -94,8 +94,13 @@ Example questions:
     `edge_type`, `resolution`, `ownership_direction` (`held`: the company
     holds the other company; `held_by`: the other company holds the
     company), `ownership_pct` and `ownership_pct_indirect` in percent,
-    `location`, `business` and `section`. In `affiliates`, `edge_type` is
-    `equity_method_affiliate` or `other_affiliate`.
+    `location`, `capital`, `capital_unit`, `business` and `section`. In
+    `affiliates`, `edge_type` is `equity_method_affiliate` or
+    `other_affiliate`. `capital` (資本金 or 出資金) is the cell as filed and
+    `capital_unit` is its unit as filed (for example a unit in millions of yen, or `千米ドル`).
+    Never convert the amount: give `capital` together with `capital_unit`.
+    `capital_unit` is null when the filing states no unit or the cell has no
+    amount.
   - `customers` rows: `sales_amount_raw`, `sales_amount_jpy`,
     `sales_share_pct`, `fiscal_period` and `is_current_period`.
   - In `subsidiaries`, `affiliates`, `parent` and `customers` rows,
