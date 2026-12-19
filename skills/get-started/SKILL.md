@@ -21,6 +21,9 @@ description: Look up a Japanese listed company in Kabuken and get figures from i
      no financial figures are taken from them;
    - `get_segment_breakdown` (`doc_id`) for figures by segment or region;
    - `compare_companies` (`entity_codes`, 2 to 5 codes) for peers;
+   - `screen_companies` to find companies by filters on filed figures such
+     as ROE, equity ratio, growth or dividend streaks; see the `screening`
+     skill;
    - `get_company` (`id`, `include_sites: true`) for a summary of the
      company's major facilities from its latest annual report: counts by
      country and by prefecture, with the source filing. Add
@@ -49,7 +52,8 @@ description: Look up a Japanese listed company in Kabuken and get figures from i
      company tools; see the `funds` skill.
 4. State the period and the source filing for every figure.
 5. Kabuken has no stock prices and gives no investment advice. Do not add
-   a price, market cap or valuation ratio.
+   a price, market cap or valuation ratio. The one exception is `per_filed` in
+   `screen_companies`: PER (as filed in the annual report), not a live price.
 6. If a tool says a feature is not available for this account, tell the
    user that plainly and continue with the tools that work. Do not suggest
    plans, prices or links. Do not estimate the figure.
