@@ -57,6 +57,7 @@ EDINET MCP guide: [English](https://kabuken.intellics.ai/docs/en/edinet-mcp/) ·
 - **Analysis models.** `get_company_financials` computes a DuPont 3-step
   decomposition of ROE and a Sloan-style cash-flow accrual ratio per fiscal
   year from filing figures. See [Include values](#include-values).
+- **Screening.** `screen_companies` filters listed companies by 31 filed figures from their latest annual reports. See [Screening](#screening).
 - **Funds.** `search_funds` finds Japanese investment funds (投資信託,
   including ETFs and index funds) by name, management company, fund code or
   ETF securities code. `get_fund` returns the fees (trust fee, entry fee,
@@ -143,7 +144,7 @@ Read-only tools, grouped by purpose. None write or modify data.
 
 **Comparison and screening**
 - `compare_companies` — side-by-side financial matrix for 2-5 companies from their latest annual securities report
-- `screen_companies` — filter companies by financial ratio (ROE, ROA, operating margin, current ratio, debt-to-equity); no price-based screens
+- `screen_companies` — filter companies by 31 filed figures: ratios, size and margins, per-share values, growth, and dividend and revenue streaks, with six presets. Banks, insurers and securities firms are left out unless `include_financials` is true. The only valuation figure is PER (as filed in the annual report), not a live price; there are no price-based screens. See [Screening](#screening)
 - `get_industry_overview` — mean/median/count per ratio for an industry, plus top/bottom 3 companies
 
 **Ownership and risk**
@@ -278,6 +279,38 @@ fund is loaded. `coverage` `not_loaded` means that no filing of the fund is
 loaded and the reply holds the EDINET fund list data only. Daily NAV, index
 levels and index constituents are not in filings and are not returned.
 
+## Screening
+
+`screen_companies` finds listed companies whose latest annual report matches
+filters on 31 filed figures. Filters are joined with AND; each row carries
+the `doc_id` and `filed_at` of its filing and a `null_reasons` entry for a
+field with no value.
+
+| Group | Fields |
+|---|---|
+| Ratios | `roe`, `roa`, `operating_margin`, `current_ratio`, `debt_to_equity` |
+| Size and margins | `revenue`, `operating_income`, `net_income`, `total_assets`, `equity`, `current_assets`, `current_liabilities`, `total_liabilities`, `operating_cash_flow`, `net_margin`, `equity_ratio`, `asset_turnover` |
+| Per share and dividends | `eps`, `dps`, `bps`, `payout_ratio`, `per_filed` |
+| Growth | `revenue_growth_1y`, `revenue_cagr_3y`, `revenue_cagr_4y`, `net_income_growth_1y`, `eps_growth_1y`, `eps_cagr_4y`, `dps_growth_1y` |
+| Streaks | `revenue_up_years`, `dps_not_cut_years` |
+
+`per_filed` is PER (as filed in the annual report), the value at fiscal year
+end; it is not a live price. It can be filtered but not used in `sort_by`.
+
+Presets: `roe_10_de_1`, `opm_15_cr_2`, `rev_1t_opm_10`, `dps_not_cut_4y`,
+`rev_cagr3_10` and `eq_60_ocf_pos`. A preset is joined with `filters` by AND.
+`market_segment`, `industry_ids`, `sort_by`, `limit` and `cursor` narrow, sort
+and page the result. Some accounts can use the five ratios only, up to two
+conditions and the first 10 results of a fixed list of 99 major listed
+companies; the tool says plainly when a field, preset or page is not
+available for the account.
+
+Example questions:
+
+- Which Prime companies have ROE of 10% or more and debt to equity of 1.0x or less?
+- List companies whose dividend was not cut in the last 5 fiscal years.
+- Show companies with a revenue 3-year CAGR above 10% and an equity ratio above 60%.
+
 ## Account
 
 Get an account and a `kbk_` API key (or use OAuth) at
@@ -299,6 +332,7 @@ These skills load when the question matches (English or Japanese):
 - `ownership` — large-shareholding reports, top shareholders, owner categories, policy holdings and related companies (subsidiaries, affiliates, parent, main customers, and the filers that name the company) with `get_major_shareholders`
 - `funds` — fees, size, flows, holdings, allocation and distributions of Japanese investment funds with `search_funds` and `get_fund`
 - `analysis-models` — DuPont 3-step ROE decomposition and Sloan-style cash-flow accrual ratio per fiscal year with `get_company_financials`
+- `screening` — find companies by filters on 31 filed figures and six presets with `screen_companies`
 
 ## Attribution
 
