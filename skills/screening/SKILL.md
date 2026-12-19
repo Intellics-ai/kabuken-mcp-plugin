@@ -108,3 +108,5 @@ Pass the id as `preset`:
 - Show companies with revenue 3-year CAGR above 10% and equity ratio above
   60% in the electric appliances industry.
 - PERが15倍以下で自己資本比率が50%以上の会社を教えてください。
+- ROEが10%以上で負債資本倍率が1.0倍以下の会社を、プリセットで一覧にしてください。
+- 直近5期で減配がない会社を、1株当たり配当の伸びが大きい順に並べてください。
