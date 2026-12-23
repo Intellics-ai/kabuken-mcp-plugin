@@ -359,6 +359,44 @@ holds the rights to its text. Output from
 `analyze_document` is AI-generated and may contain errors; it is not
 investment advice.
 
+## Data and network
+
+The plugin runs no code on your computer. It contains skills (text
+instructions) and a connection entry for one remote server. Every request goes
+to `https://kabuken.intellics.ai/mcp` (HTTPS) and to no other address.
+
+What the plugin sends to that server:
+
+- The tool arguments that your client writes from your question: company
+  names or codes, filters, document IDs and, for `analyze_document`, your
+  question text.
+- Your bearer token in the `Authorization` header: the OAuth access token, or
+  the `kbk_` API key if you connect with a key.
+- For `report_data_issue`, the free text that you or your client write about
+  the figure.
+
+`analyze_document` and `get_document_summary` run AI on the Kabuken side. The
+server builds the prompt from the question and the filing data that it already
+holds, and runs it on Cloudflare Workers AI. Your files are not uploaded.
+
+What the plugin does not send: files on your computer, and your conversation
+history beyond the tool arguments of each call.
+
+Kabuken answers with filing data and, for the two AI tools, AI-generated text.
+Privacy policy: https://kabuken.intellics.ai/privacy. Support:
+https://kabuken.intellics.ai/support.
+
+### データと通信
+
+このプラグインはお使いのコンピューターでコードを実行しません。通信先は
+`https://kabuken.intellics.ai/mcp` のみです。送信するのは、質問からクライアントが
+作成するツールの引数（会社名・コード、条件、書類ID、`analyze_document` の質問文）、
+認証トークン（OAuthアクセストークンまたは `kbk_` APIキー）、
+`report_data_issue` の自由記述です。`analyze_document` と `get_document_summary`
+は、質問と当社が保持する提出書類のデータからプロンプトを作成し、Cloudflare
+Workers AI で処理します。ローカルのファイルや、ツールの引数以外の会話履歴は
+送信しません。プライバシーポリシー: https://kabuken.intellics.ai/privacy
+
 ## Privacy policy
 
 https://kabuken.intellics.ai/privacy
