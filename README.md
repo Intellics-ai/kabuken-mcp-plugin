@@ -359,6 +359,56 @@ holds the rights to its text. Output from
 `analyze_document` is AI-generated and may contain errors; it is not
 investment advice.
 
+## Data and network
+
+The plugin runs no code on your computer. It contains skills (text
+instructions) and a connection entry for one remote server. Every request goes
+to the host kabuken.intellics.ai (HTTPS): the MCP endpoint
+`https://kabuken.intellics.ai/mcp` and, for OAuth sign-in, its OAuth endpoints.
+No other host is contacted.
+
+What the plugin sends to that server:
+
+- The tool arguments that your client writes from your question: company
+  names or codes, filters, document IDs and, for `analyze_document`, your
+  question text.
+- Your bearer token in the `Authorization` header: the OAuth access token, or
+  the `kbk_` API key if you connect with a key.
+- For `report_data_issue`, the report text and the company code, document ID,
+  concept and period that your client adds. We store the report with your
+  account.
+
+`analyze_document` builds its prompt on our server from your question and the
+filing data we hold. `get_document_summary` builds its prompt from the filing
+data only; the summary is cached on our side per document and language. Both
+run on Cloudflare Workers AI. No other AI provider is used.
+
+What the plugin does not send: files on your computer, and your conversation
+history beyond the tool arguments of each call.
+
+We keep funnel analytics about each request (the tool name and the company
+code, not the other inputs), as the privacy policy states.
+
+Privacy policy: https://kabuken.intellics.ai/privacy. Support:
+https://kabuken.intellics.ai/support.
+
+### データと通信（日本語。ネイティブ確認前）
+
+このプラグインはお使いのコンピューターでコードを実行しません。通信先はホスト
+kabuken.intellics.ai（HTTPS）のみで、MCPエンドポイント
+`https://kabuken.intellics.ai/mcp` と、OAuthサインイン用のOAuthエンドポイントです。
+他のホストには接続しません。送信するのは、質問からクライアントが作成する
+ツールの引数（会社名・コード、条件、書類ID、`analyze_document` の質問文）、
+認証トークン（OAuthアクセストークンまたは `kbk_` APIキー）、`report_data_issue`
+の報告文と、クライアントが付ける会社コード・書類ID・概念・期間です。報告はお客様の
+アカウントに紐づけて保存します。`analyze_document` は質問と当社が保持する提出書類の
+データから、`get_document_summary` は提出書類のデータのみからサーバー上でプロンプトを
+作成し（要約は書類・言語ごとに当社側でキャッシュ）、どちらも Cloudflare Workers AI で
+処理します。他のAIプロバイダーは使いません。ローカルのファイルや、ツールの引数以外の
+会話履歴は送信しません。各リクエストについて、ツール名と会社コードを含む
+利用状況の分析情報を、プライバシーポリシーに記載のとおり保持します。
+プライバシーポリシー: https://kabuken.intellics.ai/privacy
+
 ## Privacy policy
 
 https://kabuken.intellics.ai/privacy
