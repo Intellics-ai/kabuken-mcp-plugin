@@ -1,6 +1,6 @@
 ---
 name: unknown-tool
-description: Fixture for the tool-name check. An unknown tool name in tool position fails.
+description: "Fixture for the tool-name check. An unknown tool name in tool position fails."
 ---
 
 # Unknown tool

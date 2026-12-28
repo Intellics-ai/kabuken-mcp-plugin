@@ -1,6 +1,6 @@
 ---
 name: segment-breakdown
-description: Show the business-segment or geographic breakdown from a Japanese listed company's EDINET filing using Kabuken tools.
+description: "Show the business-segment or geographic breakdown from a Japanese listed company's EDINET filing using Kabuken tools."
 disable-model-invocation: true
 ---
 

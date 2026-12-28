@@ -1,6 +1,6 @@
 ---
 name: screening
-description: Find Japanese listed companies that match filters on filed financial figures (ROE, margins, equity ratio, growth, dividends, PER as filed) with screen_companies, from their latest annual reports. Use for "screen", "find companies with", "stocks with ROE above 10%", "high equity ratio", "dividend not cut", "revenue growth"; also for 「スクリーニング」「条件に合う会社」「ROEが10%以上」「自己資本比率」「連続増配」「減配なし」「増収」.
+description: "Find Japanese listed companies that match filters on filed financial figures (ROE, margins, equity ratio, growth, dividends, PER as filed) with screen_companies, from their latest annual reports. Use for \"screen\", \"find companies with\", \"stocks with ROE above 10%\", \"high equity ratio\", \"dividend not cut\", \"revenue growth\"; also for 「スクリーニング」「条件に合う会社」「ROEが10%以上」「自己資本比率」「連続増配」「減配なし」「増収」."
 ---
 
 # Screening with screen_companies

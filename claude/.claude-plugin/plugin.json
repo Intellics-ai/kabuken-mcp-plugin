@@ -2,7 +2,7 @@
   "name": "kabuken",
   "displayName": "Kabuken",
   "description": "Financial data from Japanese listed companies' official EDINET filings: financial statements, segment data and major shareholders, with the source filing for each figure. No stock prices or investment advice. Sign-in required.",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "author": {
     "name": "Intellics K.K.",
     "url": "https://kabuken.intellics.ai"
@@ -22,7 +22,7 @@
     "japanese-stocks",
     "japan-stocks"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://kabuken.intellics.ai/support",
   "privacyPolicyUrl": "https://kabuken.intellics.ai/privacy",
   "termsOfServiceUrl": "https://kabuken.intellics.ai/terms"

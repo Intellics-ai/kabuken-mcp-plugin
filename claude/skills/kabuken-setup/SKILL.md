@@ -1,6 +1,6 @@
 ---
 name: kabuken-setup
-description: Guide the user through connecting the Kabuken MCP server in Claude Code, claude.ai, Claude Desktop or Claude mobile, choosing between OAuth sign-in and an API key. Use when the user asks to set up, connect, authenticate, or troubleshoot the Kabuken MCP server.
+description: "Guide the user through connecting the Kabuken MCP server in Claude Code, claude.ai, Claude Desktop or Claude mobile, choosing between OAuth sign-in and an API key. Use when the user asks to set up, connect, authenticate, or troubleshoot the Kabuken MCP server."
 ---
 
 # Kabuken MCP setup
@@ -44,14 +44,15 @@ Use this only if OAuth sign-in is unavailable in the user's environment
 (for example, a headless CI run with no browser and no interactive
 terminal).
 
-1. The user gets a `kbk_...` API key from the "MCP API keys" section of
+1. The user gets an API key from the "MCP API keys" section of
    their account page at `https://kabuken.intellics.ai/account`.
 2. Add the server with the key as a bearer header, under a different local
    name so it doesn't collide with the OAuth entry this plugin ships:
    ```
    claude mcp add --transport http kabuken-apikey https://kabuken.intellics.ai/mcp \
-     --header "Authorization: Bearer <their kbk_ key>"
+     --header "Authorization: Bearer YOUR_API_KEY"
    ```
+   Load the real key from an environment variable. Never write it out or ask for it in chat.
 3. Never print, log, or commit the key. Treat it like any other credential.
 
 ## Step 4: Features not available for this account

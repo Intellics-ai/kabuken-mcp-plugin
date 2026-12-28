@@ -1,6 +1,6 @@
 ---
 name: company-snapshot
-description: Build a financial snapshot of one Japanese listed company from its EDINET filings using Kabuken tools.
+description: "Build a financial snapshot of one Japanese listed company from its EDINET filings using Kabuken tools."
 disable-model-invocation: true
 ---
 

@@ -77,7 +77,7 @@ EDINET MCP guide: [English](https://kabuken.intellics.ai/docs/en/edinet-mcp/) ·
 
 ## Install
 
-This plugin declares a remote MCP server in `.mcp.json`
+This plugin declares a remote MCP server in `claude/.mcp.json`
 (`https://kabuken.intellics.ai/mcp`, streamable HTTP). Enable the plugin,
 then see [SETUP.md](./SETUP.md) or ask Claude "set up Kabuken" to
 authenticate.
@@ -98,8 +98,9 @@ claude mcp add --transport http kabuken https://kabuken.intellics.ai/mcp
 4. Sign in with Google when ChatGPT asks you to connect Kabuken.
 
 The same repository is also an Agent Plugins package for ChatGPT and
-Codex: `plugin.json` and `mcp.json` at the root. Claude Code reads
-`.claude-plugin/plugin.json` and `.mcp.json`. See
+Codex: `plugin.json` and `mcp.json` at the root. The Claude plugin is the
+`claude/` folder: `claude/.claude-plugin/plugin.json`, `claude/.mcp.json` and
+`claude/skills/`. See
 [Plugin package](#plugin-package).
 
 ## Update to the latest version
@@ -114,7 +115,10 @@ What changed in each release: [What's new](https://kabuken.intellics.ai/docs/en/
   Claude Code downloads it at the next start; run `/reload-plugins` to load
   it in an open session.
 - **Claude Code with a local clone (`claude --plugin-dir`).** Run `git pull`
-  in the clone, then start a new session.
+  in the clone, then start a new session with
+  `claude --plugin-dir /path/to/kabuken-mcp-plugin/claude`. The plugin folder
+  is `claude/`, not the repository root. If you installed from the
+  repository root before, switch to the `claude/` folder.
 - **Claude Code without the plugin (`claude mcp add`).** No action is needed.
 - **ChatGPT, plugin from the directory.** A new version replaces the old one
   when it is published. No action is needed.
@@ -420,7 +424,7 @@ https://kabuken.intellics.ai/docs
 ## Plugin package
 
 `scripts/build-package.sh` builds `dist/kabuken-plugin-<version>.zip` with
-`plugin.json` at the ZIP root, plus `mcp.json`, `skills/` (without the
+`plugin.json` at the ZIP root, plus `mcp.json`, `skills/` (copied from `claude/skills/`, without the
 Claude Code-only `kabuken-setup` skill), `assets/` and `LICENSE`.
 `README.md` is not packaged. `scripts/validate-package.sh` checks the
 manifests, skills, README and SETUP.md, and `scripts/tests/run-tests.sh` tests those
@@ -431,7 +435,7 @@ The tag must match the `version` in `plugin.json`.
 
 ## Versioning
 
-One version number covers the Claude plugin (`.claude-plugin/plugin.json`),
+One version number covers the Claude plugin (`claude/.claude-plugin/plugin.json`),
 the ChatGPT/Codex package (`plugin.json`) and the MCP Registry entry
 (`server.json`). `scripts/validate-package.sh` fails if the three differ.
 To release: bump all three to the same `X.Y.Z`, merge to `main`, push tag

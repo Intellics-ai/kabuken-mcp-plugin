@@ -1,6 +1,6 @@
 ---
 name: funds
-description: Find a Japanese investment fund (投資信託, including ETFs and index funds) and show its fees, size, flows, holdings, allocation, distributions and filings with search_funds and get_fund, read from its EDINET filings with the source filing for each figure. Use for "fund fees", "trust fee", "expense ratio of an index fund", "net assets of a fund", "what does the fund hold", "all-country index fund"; also for 「投資信託」「信託報酬」「実質的な負担」「購入時手数料」「信託財産留保額」「純資産総額」「基準価額」「分配金」「組入銘柄」「インデックスファンド」「オルカン」「eMAXIS Slim」.
+description: "Find a Japanese investment fund (投資信託, including ETFs and index funds) and show its fees, size, flows, holdings, allocation, distributions and filings with search_funds and get_fund, read from its EDINET filings with the source filing for each figure. Use for \"fund fees\", \"trust fee\", \"expense ratio of an index fund\", \"net assets of a fund\", \"what does the fund hold\", \"all-country index fund\"; also for 「投資信託」「信託報酬」「実質的な負担」「購入時手数料」「信託財産留保額」「純資産総額」「基準価額」「分配金」「組入銘柄」「インデックスファンド」「オルカン」「eMAXIS Slim」."
 ---
 
 # Funds

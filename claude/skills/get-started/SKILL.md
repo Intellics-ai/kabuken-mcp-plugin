@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Look up a Japanese listed company in Kabuken and get figures from its official EDINET filings. Use when the user first asks about a Japanese company's financials, filings or segments.
+description: "Look up a Japanese listed company in Kabuken and get figures from its official EDINET filings. Use when the user first asks about a Japanese company's financials, filings or segments."
 ---
 
 # Get started with Kabuken
