@@ -1,6 +1,6 @@
 ---
 name: ownership
-description: Show who owns a Japanese listed company and which shares it holds itself, with get_major_shareholders: large-shareholding reports, the top shareholders, shareholder categories, cross-shareholdings (policy holdings) and the related companies of the annual report (subsidiaries, affiliates, parent, main customers, and the filers that name the company). Use for "major shareholders", "largest holders", "foreign ownership", "cross-shareholdings", "subsidiaries", "affiliates", "parent company", "main customers"; also for 「大株主」「大量保有報告書」「所有者別状況」「外国人持株比率」「政策保有株式」「持ち合い株」「特定投資株式」「みなし保有株式」「関係会社」「子会社」「連結子会社」「関連会社」「持分法適用会社」「親会社」「主要な販売先」.
+description: "Show who owns a Japanese listed company and which shares it holds itself, with get_major_shareholders: large-shareholding reports, the top shareholders, shareholder categories, cross-shareholdings (policy holdings) and the related companies of the annual report (subsidiaries, affiliates, parent, main customers, and the filers that name the company). Use for \"major shareholders\", \"largest holders\", \"foreign ownership\", \"cross-shareholdings\", \"subsidiaries\", \"affiliates\", \"parent company\", \"main customers\"; also for 「大株主」「大量保有報告書」「所有者別状況」「外国人持株比率」「政策保有株式」「持ち合い株」「特定投資株式」「みなし保有株式」「関係会社」「子会社」「連結子会社」「関連会社」「持分法適用会社」「親会社」「主要な販売先」."
 ---
 
 # Ownership

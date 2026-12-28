@@ -1,6 +1,6 @@
 ---
 name: filing-text
-description: Read the narrative sections of a Japanese company's annual securities report as filed, using get_filing_text. Use when the user asks for the business description, 事業の内容, employees, 従業員の状況, major shareholders as filed, 大株主の状況, risk factors, 事業等のリスク, MD&A, management discussion, outlook narrative, or the original or as-filed text.
+description: "Read the narrative sections of a Japanese company's annual securities report as filed, using get_filing_text. Use when the user asks for the business description, 事業の内容, employees, 従業員の状況, major shareholders as filed, 大株主の状況, risk factors, 事業等のリスク, MD&A, management discussion, outlook narrative, or the original or as-filed text."
 ---
 
 # Filing text

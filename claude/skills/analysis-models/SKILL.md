@@ -1,6 +1,6 @@
 ---
 name: analysis-models
-description: Show how a Japanese listed company's ROE is built (DuPont 3-step decomposition) and how far net income is backed by operating cash flow (Sloan-style cash-flow accrual ratio) with get_company_financials, per fiscal year, with every input and its source filing. Use for "DuPont", "how is ROE built", "ROE breakdown", "accruals", "earnings quality", "net income vs cash flow"; also for 「デュポン分解」「ROEの分解」「ROEの内訳」「アクルーアル」「発生高」「利益の質」「営業キャッシュフローと純利益」.
+description: "Show how a Japanese listed company's ROE is built (DuPont 3-step decomposition) and how far net income is backed by operating cash flow (Sloan-style cash-flow accrual ratio) with get_company_financials, per fiscal year, with every input and its source filing. Use for \"DuPont\", \"how is ROE built\", \"ROE breakdown\", \"accruals\", \"earnings quality\", \"net income vs cash flow\"; also for 「デュポン分解」「ROEの分解」「ROEの内訳」「アクルーアル」「発生高」「利益の質」「営業キャッシュフローと純利益」."
 ---
 
 # Analysis models: DuPont and cash-flow accruals

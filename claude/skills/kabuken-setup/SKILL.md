@@ -1,6 +1,6 @@
 ---
 name: kabuken-setup
-description: Guide the user through connecting the Kabuken MCP server in Claude Code, claude.ai, Claude Desktop or Claude mobile, choosing between OAuth sign-in and an API key. Use when the user asks to set up, connect, authenticate, or troubleshoot the Kabuken MCP server.
+description: "Guide the user through connecting the Kabuken MCP server in Claude Code, claude.ai, Claude Desktop or Claude mobile, choosing between OAuth sign-in and an API key. Use when the user asks to set up, connect, authenticate, or troubleshoot the Kabuken MCP server."
 ---
 
 # Kabuken MCP setup

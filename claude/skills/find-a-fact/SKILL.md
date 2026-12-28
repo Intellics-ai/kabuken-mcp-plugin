@@ -1,6 +1,6 @@
 ---
 name: find-a-fact
-description: Find one figure in a single EDINET filing of a Japanese company with get_financial_facts, step by step (outline, section, parent) or by keyword (query). Use when the user asks for a specific line item, a note figure, a cover-page item or "where is X in the filing"; also for 「有報の〇〇の数字」「注記の金額」「この勘定科目はどこ」「XBRLのタグ」「有報の〇〇はいくら」「XBRLで〇〇を探して」.
+description: "Find one figure in a single EDINET filing of a Japanese company with get_financial_facts, step by step (outline, section, parent) or by keyword (query). Use when the user asks for a specific line item, a note figure, a cover-page item or \"where is X in the filing\"; also for 「有報の〇〇の数字」「注記の金額」「この勘定科目はどこ」「XBRLのタグ」「有報の〇〇はいくら」「XBRLで〇〇を探して」."
 ---
 
 # Find a fact in one filing

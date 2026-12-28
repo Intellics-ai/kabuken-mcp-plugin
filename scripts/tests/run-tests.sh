@@ -78,7 +78,7 @@ rm -rf "$dir"
 
 # 4b. Unverified bilingual-label wording must fail validation (Claude description, OpenAI text, README).
 dir=$(copy_repo)
-jq '.description += " with bilingual EN/JA labels"' .claude-plugin/plugin.json > "$dir/.claude-plugin/plugin.json"
+jq '.description += " with bilingual EN/JA labels"' claude/.claude-plugin/plugin.json > "$dir/claude/.claude-plugin/plugin.json"
 out=$(bash "$dir/scripts/validate-package.sh" 2>&1)
 if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'bilingual-label claim'; then
   pass "bilingual-label wording in the Claude description fails validation"
@@ -110,9 +110,9 @@ rm -rf "$dir"
 
 # 4e. A skill that names a tool missing from tool-names.txt must fail validation.
 dir=$(copy_repo)
-printf '\nCall `get_nonexistent_text` for the text.\n' >> "$dir/skills/get-started/SKILL.md"
+printf '\nCall `get_nonexistent_text` for the text.\n' >> "$dir/claude/skills/get-started/SKILL.md"
 out=$(bash "$dir/scripts/validate-package.sh" 2>&1)
-if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'skills/get-started/SKILL.md names an unknown tool: get_nonexistent_text'; then
+if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'claude/skills/get-started/SKILL.md names an unknown tool: get_nonexistent_text'; then
   pass "skill naming an unknown tool fails validation"
 else
   fail "skill naming an unknown tool passes validation"
@@ -121,9 +121,9 @@ rm -rf "$dir"
 
 # 4e2. A skill that names an unknown report_* tool must fail validation.
 dir=$(copy_repo)
-printf '\nCall `report_nonexistent_issue` to flag it.\n' >> "$dir/skills/get-started/SKILL.md"
+printf '\nCall `report_nonexistent_issue` to flag it.\n' >> "$dir/claude/skills/get-started/SKILL.md"
 out=$(bash "$dir/scripts/validate-package.sh" 2>&1)
-if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'skills/get-started/SKILL.md names an unknown tool: report_nonexistent_issue'; then
+if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'claude/skills/get-started/SKILL.md names an unknown tool: report_nonexistent_issue'; then
   pass "skill naming an unknown report_ tool fails validation"
 else
   fail "skill naming an unknown report_ tool passes validation"
@@ -136,7 +136,7 @@ if grep -qxF get_filing_text scripts/tool-names.txt; then
 else
   fail "get_filing_text is missing from tool-names.txt"
 fi
-if grep -q 'get_filing_text' skills/company-snapshot/SKILL.md skills/get-started/SKILL.md; then
+if grep -q 'get_filing_text' claude/skills/company-snapshot/SKILL.md claude/skills/get-started/SKILL.md; then
   pass "company-snapshot and get-started teach get_filing_text"
 else
   fail "get_filing_text is not taught in company-snapshot or get-started"
@@ -144,7 +144,7 @@ fi
 
 # 4g. A dedicated skill must name get_filing_text in its description, in the Claude plugin and in the built ZIP.
 filing_skill=""
-for f in skills/*/SKILL.md; do
+for f in claude/skills/*/SKILL.md; do
   desc=$(sed -n '/^---$/,/^---$/p' "$f" | grep -E '^description:' || true)
   if [[ "$desc" == *get_filing_text* ]]; then
     filing_skill=$(basename "$(dirname "$f")")
@@ -181,8 +181,8 @@ else
   fail "old prefix check does not flag report_date; the fixture no longer shows the false positive"
 fi
 dir=$(copy_repo)
-mkdir -p "$dir/skills/field-names"
-cp "$fixtures/skill-field-names.md" "$dir/skills/field-names/SKILL.md"
+mkdir -p "$dir/claude/skills/field-names"
+cp "$fixtures/skill-field-names.md" "$dir/claude/skills/field-names/SKILL.md"
 if out=$(bash "$dir/scripts/validate-package.sh" 2>&1); then
   pass "field names report_date, list_... and get_... in a skill pass validation"
 else
@@ -191,8 +191,8 @@ else
 fi
 rm -rf "$dir"
 dir=$(copy_repo)
-mkdir -p "$dir/skills/unknown-tool"
-cp "$fixtures/skill-unknown-tool.md" "$dir/skills/unknown-tool/SKILL.md"
+mkdir -p "$dir/claude/skills/unknown-tool"
+cp "$fixtures/skill-unknown-tool.md" "$dir/claude/skills/unknown-tool/SKILL.md"
 out=$(bash "$dir/scripts/validate-package.sh" 2>&1)
 if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'names an unknown tool: get_stock_price'; then
   pass "unknown tool get_stock_price in a skill fails validation"
@@ -291,6 +291,40 @@ if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -q 'shortDescription is 31 charac
   pass "over-length shortDescription, capability label and ja-JP subtitle fail validation"
 else
   fail "over-length shortDescription, capability label or ja-JP subtitle passes validation"
+fi
+rm -rf "$dir"
+
+
+# 4j. Claude directory rules for claude/ (Anthropic directory validation of 2026-12-28).
+neg_case() {
+  local label=$1 expect=$2 setup=$3 dir out
+  dir=$(copy_repo)
+  (cd "$dir" && eval "$setup")
+  out=$(bash "$dir/scripts/validate-package.sh" 2>&1)
+  if [ $? -ne 0 ] && printf '%s\n' "$out" | grep -qF "$expect"; then
+    pass "$label fails validation"
+  else
+    fail "$label passes validation"
+  fi
+  rm -rf "$dir"
+}
+neg_case "a context7.json public key in claude/" 'contains a secret or key' 'cp context7.json claude/context7.json'
+neg_case "a script in claude/" 'is not an allowed file type in claude/' 'mkdir claude/scripts && cp scripts/build-package.sh claude/scripts/'
+neg_case "a logo image is allowed but a shell file is not" 'is not an allowed file type in claude/' 'printf "echo hi\n" > claude/run.sh'
+neg_case "a shebang in a claude/ Markdown file" 'starts with a shebang' 'printf "#!/bin/sh\n" > claude/NOTES.md'
+neg_case "an env reference in claude/.mcp.json" 'must not read credentials' 'jq ".mcpServers.kabuken.headers.Authorization = \"Bearer \${KABUKEN_API_KEY}\"" claude/.mcp.json > m.json && mv m.json claude/.mcp.json'
+neg_case "an unrecognized plugin.json field" 'has unrecognized fields: hooks' 'jq ".hooks = {}" claude/.claude-plugin/plugin.json > p.json && mv p.json claude/.claude-plugin/plugin.json'
+neg_case "an icon outside .claude-plugin/icon.png" 'icon must be ./.claude-plugin/icon.png' 'jq ".icon = \"./assets/icon.png\"" claude/.claude-plugin/plugin.json > p.json && mv p.json claude/.claude-plugin/plugin.json'
+neg_case "an unquoted skill description" 'description must be one double-quoted YAML string' 'sed -i.bak "s/^description: \"/description: /; s/\"\$//" claude/skills/ownership/SKILL.md && rm claude/skills/ownership/SKILL.md.bak'
+
+# 4k. The built ZIP keeps the OpenAI layout: skills from claude/skills, icon from claude/.claude-plugin, no setup skill.
+dir=$(copy_repo)
+zip_list=""
+if (cd "$dir" && bash scripts/build-package.sh >/dev/null 2>&1); then zip_list=$(unzip -Z1 "$dir/dist/kabuken-plugin.zip"); fi
+if printf '%s\n' "$zip_list" | grep -qxF assets/icon.png && printf '%s\n' "$zip_list" | grep -qxF plugin.json && ! printf '%s\n' "$zip_list" | grep -q 'kabuken-setup\|^claude/'; then
+  pass "built ZIP has assets/icon.png and plugin.json, no claude/ folder and no setup skill"
+else
+  fail "built ZIP layout is wrong"
 fi
 rm -rf "$dir"
 

@@ -4,9 +4,9 @@
 # plugin.json is at the ZIP root.
 #
 # Not packaged:
-#   .claude-plugin/, .mcp.json   Claude Code files. OpenAI reads mcp.json;
-#                                .mcp.json uses Claude's "type": "http".
-#   skills/kabuken-setup/        Claude Code setup steps (/mcp, claude mcp add).
+#   claude/                      The Claude directory plugin (own subfolder). Its
+#                                skills are the one source of the skills below.
+#   claude/skills/kabuken-setup/ Claude Code setup steps (/mcp, claude mcp add).
 #   README.md                    GitHub page only; not part of the listing.
 #   server.json, SETUP.md, .github/, scripts/
 set -euo pipefail
@@ -24,7 +24,7 @@ mkdir -p "$stage"
 cp plugin.json mcp.json LICENSE "$stage/"
 cp -R assets "$stage/assets"
 mkdir -p "$stage/skills"
-for d in skills/*/; do
+for d in claude/skills/*/; do
   name=$(basename "$d")
   [ "$name" = "kabuken-setup" ] && continue
   cp -R "$d" "$stage/skills/$name"

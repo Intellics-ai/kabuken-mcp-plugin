@@ -1,11 +1,11 @@
 # Setting up the Kabuken MCP server
 
-This plugin bundles a `.mcp.json` entry for the remote Kabuken MCP server at
+This plugin bundles a `claude/.mcp.json` entry for the remote Kabuken MCP server at
 `https://kabuken.intellics.ai/mcp`. Enabling the plugin registers the server;
 you still need to authenticate once.
 
 For an interactive walkthrough, ask Claude "set up Kabuken" — it will use
-the `kabuken-setup` skill in this plugin (`skills/kabuken-setup/SKILL.md`).
+the `kabuken-setup` skill in this plugin (`claude/skills/kabuken-setup/SKILL.md`).
 The summary:
 
 ## Option A: OAuth 2.0 + PKCE (preferred)

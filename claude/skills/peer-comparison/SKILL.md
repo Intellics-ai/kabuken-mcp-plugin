@@ -1,6 +1,6 @@
 ---
 name: peer-comparison
-description: Compare 2-5 Japanese listed companies side by side from their latest annual reports using Kabuken tools.
+description: "Compare 2-5 Japanese listed companies side by side from their latest annual reports using Kabuken tools."
 disable-model-invocation: true
 ---
 

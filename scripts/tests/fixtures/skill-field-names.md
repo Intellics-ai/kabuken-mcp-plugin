@@ -1,6 +1,6 @@
 ---
 name: field-names
-description: Fixture for the tool-name check. Field names that share a tool prefix are not tools.
+description: "Fixture for the tool-name check. Field names that share a tool prefix are not tools."
 ---
 
 # Field names

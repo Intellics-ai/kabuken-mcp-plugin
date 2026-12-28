@@ -1,6 +1,6 @@
 ---
 name: people-and-governance
-description: Report the officers, officer pay, AGM candidates, board gender mix and human-capital metrics (female managers, male childcare leave, gender pay gap) of a Japanese listed company from its latest annual securities report, with get_company_financials include human_capital and officers. Use for "who are the directors", "CEO pay", "gender pay gap", "women in management"; also for 「役員一覧」「役員報酬」「個別開示の役員報酬」「取締役候補」「女性管理職比率」「男性育休取得率」「男女の賃金の差異」「人的資本」.
+description: "Report the officers, officer pay, AGM candidates, board gender mix and human-capital metrics (female managers, male childcare leave, gender pay gap) of a Japanese listed company from its latest annual securities report, with get_company_financials include human_capital and officers. Use for \"who are the directors\", \"CEO pay\", \"gender pay gap\", \"women in management\"; also for 「役員一覧」「役員報酬」「個別開示の役員報酬」「取締役候補」「女性管理職比率」「男性育休取得率」「男女の賃金の差異」「人的資本」."
 ---
 
 # People and governance

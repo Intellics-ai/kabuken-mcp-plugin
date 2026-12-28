@@ -22,7 +22,7 @@
     "japanese-stocks",
     "japan-stocks"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://kabuken.intellics.ai/support",
   "privacyPolicyUrl": "https://kabuken.intellics.ai/privacy",
   "termsOfServiceUrl": "https://kabuken.intellics.ai/terms"
