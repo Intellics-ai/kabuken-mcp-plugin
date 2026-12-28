@@ -147,6 +147,12 @@ cmp -s LICENSE claude/LICENSE || err "claude/LICENSE differs from LICENSE"
 if jq -e '([.. | objects | has("env")] | any) or ([.. | strings | select(test("\\$\\{(?!user_config\\.)"))] | length > 0)' claude/.mcp.json >/dev/null; then
   err "claude/.mcp.json must not read credentials or variables from the user's environment"
 fi
+while IFS= read -r f; do
+  if grep -q 'Bearer' "$f"; then
+    grep -nE 'Bearer' "$f" | grep -vqE 'Bearer YOUR_API_KEY' && err "$f shows a bearer header with a value other than YOUR_API_KEY"
+    grep -qF 'Load the real key from an environment variable. Never write it out or ask for it in chat.' "$f" || err "$f shows a bearer header without the line: Load the real key from an environment variable. Never write it out or ask for it in chat."
+  fi
+done < <(find claude -type f \( -name '*.md' -o -name '*.txt' \) | sort)
 while IFS= read -r s; do
   if ! awk 'NR==1 {next} /^---$/ {exit} /^description: / {ok = ($0 ~ /^description: ".*"$/)} END {exit !ok}' "$s"; then
     err "$s: description must be one double-quoted YAML string"

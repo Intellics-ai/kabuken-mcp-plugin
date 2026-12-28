@@ -316,6 +316,8 @@ neg_case "an env reference in claude/.mcp.json" 'must not read credentials' 'jq 
 neg_case "an unrecognized plugin.json field" 'has unrecognized fields: hooks' 'jq ".hooks = {}" claude/.claude-plugin/plugin.json > p.json && mv p.json claude/.claude-plugin/plugin.json'
 neg_case "an icon outside .claude-plugin/icon.png" 'icon must be ./.claude-plugin/icon.png' 'jq ".icon = \"./assets/icon.png\"" claude/.claude-plugin/plugin.json > p.json && mv p.json claude/.claude-plugin/plugin.json'
 neg_case "an unquoted skill description" 'description must be one double-quoted YAML string' 'sed -i.bak "s/^description: \"/description: /; s/\"\$//" claude/skills/ownership/SKILL.md && rm claude/skills/ownership/SKILL.md.bak'
+neg_case "a bearer sample with a real-looking key" 'bearer header with a value other than YOUR_API_KEY' 'sed -i.bak "s/Bearer YOUR_API_KEY/Bearer <their kbk_ key>/" claude/skills/kabuken-setup/SKILL.md && rm claude/skills/kabuken-setup/SKILL.md.bak'
+neg_case "a bearer sample without the environment-variable line" 'without the line: Load the real key' 'sed -i.bak "/Load the real key/d" claude/skills/kabuken-setup/SKILL.md && rm claude/skills/kabuken-setup/SKILL.md.bak'
 
 # 4k. The built ZIP keeps the OpenAI layout: skills from claude/skills, icon from claude/.claude-plugin, no setup skill.
 dir=$(copy_repo)
