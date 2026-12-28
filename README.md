@@ -115,7 +115,10 @@ What changed in each release: [What's new](https://kabuken.intellics.ai/docs/en/
   Claude Code downloads it at the next start; run `/reload-plugins` to load
   it in an open session.
 - **Claude Code with a local clone (`claude --plugin-dir`).** Run `git pull`
-  in the clone, then start a new session.
+  in the clone, then start a new session with
+  `claude --plugin-dir /path/to/kabuken-mcp-plugin/claude`. The plugin folder
+  is `claude/`, not the repository root. If you installed from the
+  repository root before, switch to the `claude/` folder.
 - **Claude Code without the plugin (`claude mcp add`).** No action is needed.
 - **ChatGPT, plugin from the directory.** A new version replaces the old one
   when it is published. No action is needed.
