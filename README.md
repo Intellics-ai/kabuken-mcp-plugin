@@ -6,7 +6,9 @@ Kabuken is an MCP server for Japanese stocks (日本株) built on EDINET, Japan'
 disclosure system. It gives Claude, ChatGPT, Cursor and other MCP clients the
 financial statements, segment breakdowns and major shareholders of Japanese
 listed companies (about 3,700 companies), taken from their official filings,
-including the annual securities reports (有価証券報告書). Annual reports are
+including the annual securities reports (有価証券報告書). Revenue by region is
+available for about 1,200 listed companies, from each latest annual securities
+report. Annual reports are
 held from January 2024, up to 3 per company. Each figure comes with the filing it was
 taken from and the period it covers, so you can check it against the original
 document.

@@ -28,5 +28,8 @@ argument).
 4. Present the breakdown grouped by axis (business segment, geographic
    segment, or consolidation scope), with member labels and the
    reported figures. State the source filing and period for every number.
+   Regional revenue is loaded for about 1,200 listed companies, from each
+   latest annual securities report. If the geographic table is empty, do not
+   say the filing has none; the filing can still contain one.
    Segment labels come from the EDINET Taxonomy, which has its own
    copyright notice; keep the notice the tool returns.
