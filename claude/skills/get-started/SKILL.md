@@ -47,7 +47,7 @@ description: "Look up a Japanese listed company in Kabuken and get figures from 
      large-shareholding reports, the top shareholders, owner categories,
      policy holdings and related companies (subsidiaries, affiliates, parent,
      main customers); see the `ownership` skill;
-   - for a Japanese investment fund (投資信託, ETF, index fund) use
+   - for a Japanese investment fund (投資信託, ETF) use
      `search_funds` (`query`) and `get_fund` (`fund_code`) instead of the
      company tools; see the `funds` skill.
 4. State the period and the source filing for every figure.

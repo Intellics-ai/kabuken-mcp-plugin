@@ -5,8 +5,12 @@
 Kabuken is an MCP server for Japanese stocks (日本株) built on EDINET, Japan's
 disclosure system. It gives Claude, ChatGPT, Cursor and other MCP clients the
 financial statements, segment breakdowns and major shareholders of Japanese
-listed companies, taken from their official filings, including the annual
-securities reports (有価証券報告書). Each figure comes with the filing it was
+about 3,700 listed companies, taken from their official filings,
+including the annual securities reports (有価証券報告書). Revenue by region is
+available for about 1,200 listed companies, from each latest annual securities
+report. Annual reports are
+held from January 2024, up to 3 per company, giving up to 7 fiscal years of
+summary figures and up to 4 years of full headline figures. Each figure comes with the filing it was
 taken from and the period it covers, so you can check it against the original
 document.
 
@@ -59,8 +63,9 @@ EDINET MCP guide: [English](https://kabuken.intellics.ai/docs/en/edinet-mcp/) ·
   year from filing figures. See [Include values](#include-values).
 - **Screening.** `screen_companies` filters listed companies by 31 filed figures from their latest annual reports. See [Screening](#screening).
 - **Funds.** `search_funds` finds Japanese investment funds (投資信託,
-  including ETFs and index funds) by name, management company, fund code or
-  ETF securities code. `get_fund` returns the fees (trust fee, entry fee,
+  including ETFs) by name, management company, fund code or ETF securities
+  code. Figures from filings are loaded for a growing set of investment funds;
+  every other fund on the EDINET fund list returns its list data only. `get_fund` returns the fees (trust fee, entry fee,
   redemption fee, amount kept on redemption), size, unit flows, holdings,
   allocation, distributions and filing list of one fund, read from its
   EDINET filings with the source filing for each figure. See
@@ -160,7 +165,7 @@ Read-only tools, grouped by purpose. None write or modify data.
 - `analyze_document` — free-text Q&A grounded in a specific filing
 
 **Funds**
-- `search_funds` — find Japanese investment funds (投資信託, including ETFs) by fund name, management company, fund code or ETF securities code; `all_funds: true` searches every fund on the EDINET fund list, `index_only: true` keeps index funds
+- `search_funds` — find Japanese investment funds (投資信託, including ETFs) by fund name, management company, fund code or ETF securities code; `all_funds: true` searches every fund on the EDINET fund list, `index_only: true` keeps index funds (figures from filings are loaded for some funds only; coverage is growing)
 - `get_fund` — fees, size, flows, holdings, allocation, distributions and filings of one fund by `fund_code`, read from its EDINET filings (see [Funds](#funds))
 
 **Data quality**
