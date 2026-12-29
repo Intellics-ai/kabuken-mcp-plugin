@@ -39,7 +39,7 @@ Example questions:
 
 ## Reading the answer
 
-- Figures are loaded for 62 funds. Do not say that Kabuken covers all index
+- Figures from filings are loaded for some funds; coverage is growing. Do not say that Kabuken covers all index
   funds.
 - `coverage`: `loaded` means filings of the fund are held. `not_loaded`
   means that no filing of this fund is loaded and the reply holds the data

@@ -29,7 +29,12 @@ argument).
    segment, or consolidation scope), with member labels and the
    reported figures. State the source filing and period for every number.
    Regional revenue is loaded for about 1,200 listed companies, from each
-   latest annual securities report. If the geographic table is empty, do not
-   say the filing has none; the filing can still contain one.
+   latest annual securities report. If the geographic table is empty, read
+   the notice the tool returns and say which case applies:
+   - "This filing has no regional revenue table." The filing has none.
+   - "This filing has a regional table, but it did not pass our consistency
+     check, so it is not shown." Say the table exists but is not shown.
+   - "Regional data has not been processed for this filing yet." Say the
+     data is not ready; do not say the filing has none.
    Segment labels come from the EDINET Taxonomy, which has its own
    copyright notice; keep the notice the tool returns.
